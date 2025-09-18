@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-3">编辑首页</h3>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">主标题</label>
+      <input type="text" class="form-control" name="home_hero_title" value="{{ hero_title }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">副标题</label>
+      <input type="text" class="form-control" name="home_hero_subtitle" value="{{ hero_sub }}">
+    </div>
+    <hr>
+    <h5>轮播图（最多 5 张）</h5>
+    {% for img in carousel %}
+      <div class="row align-items-center g-2 mb-2">
+        <div class="col-md-6">
+          {% if img %}
+            <img src="{{ url_for('static', filename=img) }}" class="img-fluid rounded border">
+          {% else %}
+            <div class="text-muted small">未设置</div>
+          {% endif %}
+        </div>
+        <div class="col-md-6">
+          <input class="form-control" type="file" name="carousel_{{ loop.index }}">
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" name="clear_{{ loop.index }}" id="clear{{ loop.index }}">
+            <label class="form-check-label" for="clear{{ loop.index }}">清除</label>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    <button class="btn btn-primary mt-3">保存</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+body { background: #0b1220; color: #e9ecef; }
+.navbar { background: #0b1a36 !important; }
+.card, .bg-light { background: #15223d !important; color: #e9ecef; }
+.form-control, .form-select { background: #0f1a2f; color: #e9ecef; border-color: #223a6b; }
+.btn-primary { background: #2e6ed8; border-color: #2e6ed8; }
+a, .nav-link { color: #a9c4ff !important; }
+.alert { background: #14233f; border-color: #2b4a85; color: #e9f0ff; }

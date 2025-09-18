@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-3">后台控制台</h3>
+  <div class="list-group">
+    <a class="list-group-item list-group-item-action" href="{{ url_for('admin_edit_home') }}">编辑首页（标题、轮播图）</a>
+    <a class="list-group-item list-group-item-action" href="{{ url_for('admin_products') }}">管理产品（仪器 / 试剂）</a>
+    <a class="list-group-item list-group-item-action" href="{{ url_for('admin_edit_about') }}">编辑公司介绍</a>
+    <a class="list-group-item list-group-item-action" href="{{ url_for('admin_edit_contact') }}">编辑联系信息</a>
+  </div>
+</div>
+{% endblock %}

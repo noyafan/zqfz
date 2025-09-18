@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="text-center py-4">
+    <h1 class="display-5">{{ hero_title }}</h1>
+    <p class="lead text-muted">{{ hero_sub }}</p>
+  </div>
+
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      {% for img in carousel %}
+      <div class="carousel-item {% if loop.index0 == 0 %}active{% endif %}">
+        {% if img %}
+          <img src="{{ url_for('static', filename=img) }}" class="d-block w-100" style="max-height:420px;object-fit:cover;" alt="carousel-{{ loop.index }}">
+        {% else %}
+          <div class="d-flex align-items-center justify-content-center bg-light" style="height:420px;">
+            <span class="text-muted">轮播图 {{ loop.index }}</span>
+          </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">上一张</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">下一张</span>
+    </button>
+  </div>
+</div>
+{% endblock %}
